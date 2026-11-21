@@ -62,6 +62,10 @@ export function PublicShell({ children }: { children: ReactNode }) {
               {t('shell.termsShort')}
             </Link>
             <span aria-hidden>·</span>
+            <Link href={`/${locale}/delete-account`} className="relative z-10 underline-offset-2 hover:underline">
+              {t('shell.deleteAccountShort')}
+            </Link>
+            <span aria-hidden>·</span>
             <a href="mailto:info@clox.com.au" className="relative z-10 underline-offset-2 hover:underline">
               {t('shell.contactShort')}
             </a>

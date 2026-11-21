@@ -9,6 +9,7 @@ const LEGACY_PATHS = new Set([
   '/investors',
   '/privacy',
   '/terms',
+  '/delete-account',
   '/faq',
   '/how-it-works',
 ]);

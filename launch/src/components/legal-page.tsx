@@ -17,12 +17,14 @@ export function LegalPage({
   phase,
   meta,
   intro,
+  cta,
   sections,
 }: {
   title: string;
   phase: string;
   meta: string;
   intro: string;
+  cta?: { href: string; label: string };
   sections: LegalSection[];
 }) {
   const locale = useLocaleParam();
@@ -51,6 +53,14 @@ export function LegalPage({
         <h1 className="mt-4 text-3xl font-bold text-clox-navy sm:text-4xl">{title}</h1>
         <p className="mt-3 text-sm text-slate-500 sm:text-base">{meta}</p>
         <p className="mt-6 max-w-3xl leading-7 text-slate-600 sm:leading-8">{intro}</p>
+        {cta ? (
+          <a
+            href={cta.href}
+            className="mt-6 inline-flex rounded-full bg-clox-orange px-5 py-2.5 text-sm font-semibold text-white shadow hover:opacity-95"
+          >
+            {cta.label}
+          </a>
+        ) : null}
         <div className="mt-10 space-y-8 text-slate-600 sm:space-y-10">
           {sections.map((section) => (
             <section key={section.heading}>

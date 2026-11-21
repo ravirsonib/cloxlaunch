@@ -3,7 +3,15 @@ import { getSiteUrl } from '@/lib/env';
 import { supportedLocales } from '@/locales';
 
 /** Public indexable paths — Partner EOI / investors are noindex / robots-disallowed. */
-const paths = ['', '/registry', '/faq', '/how-it-works', '/privacy', '/terms'] as const;
+const paths = [
+  '',
+  '/registry',
+  '/faq',
+  '/how-it-works',
+  '/privacy',
+  '/terms',
+  '/delete-account',
+] as const;
 
 const pathPriority: Record<(typeof paths)[number], number> = {
   '': 1,
@@ -12,6 +20,7 @@ const pathPriority: Record<(typeof paths)[number], number> = {
   '/how-it-works': 0.85,
   '/privacy': 0.5,
   '/terms': 0.5,
+  '/delete-account': 0.5,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

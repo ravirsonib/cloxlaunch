@@ -33,6 +33,9 @@ export function HomeFooter({ copy, locale }: HomeSectionProps) {
           <Link href={`/${locale}/terms`} className="hover:text-clox-orange">
             {copy.termsShort}
           </Link>
+          <Link href={`/${locale}/delete-account`} className="hover:text-clox-orange">
+            {copy.deleteAccountShort}
+          </Link>
           <a href={copy.contactHref} className="hover:text-clox-orange">
             {copy.contactShort}
           </a>

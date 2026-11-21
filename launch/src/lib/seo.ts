@@ -51,6 +51,11 @@ const routeMeta: Record<
     descriptionKey: 'legal.terms.description',
     path: '/terms',
   },
+  deleteAccount: {
+    titleKey: 'deleteAccount',
+    descriptionKey: 'legal.deleteAccount.description',
+    path: '/delete-account',
+  },
   faq: {
     titleKey: 'faqPage.title',
     descriptionKey: 'faqPage.subtitle',

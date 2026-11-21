@@ -22,6 +22,7 @@ export function buildAiTxt() {
     'Allow: /en/registry',
     'Allow: /en/privacy',
     'Allow: /en/terms',
+    'Allow: /en/delete-account',
     'Disallow: /api/',
     'Disallow: /*/investors',
     'Disallow: /offline',

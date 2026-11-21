@@ -272,6 +272,7 @@ export const homeCopyHi = {
   investorCta: 'इन्वेस्टर पोर्टल',
   privacyShort: 'गोपनीयता',
   termsShort: 'नियम',
+  deleteAccountShort: 'डेटा हटाएँ',
   contactShort: 'पूछताछ',
   contactHref: 'mailto:info@clox.com.au',
   footerCopyright: '© 2026 CLOX Freight Forwarding',
