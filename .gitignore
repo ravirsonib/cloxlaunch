@@ -32,3 +32,4 @@ npm-debug.log*
 *.sln
 *.sw?
 src1/
+ecosystem.config.*
