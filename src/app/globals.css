@@ -53,6 +53,33 @@
     font-weight: 800;
     line-height: 1.2;
   }
+
+  /* CLOX-themed scrollbar (navy track + orange thumb) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #020e28;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #fd5523;
+    border-radius: 9999px;
+    border: 2px solid #020e28;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff6b3d;
+  }
+
+  @supports (-moz-appearance: none) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #fd5523 #020e28;
+    }
+  }
 }
 
 @layer components {

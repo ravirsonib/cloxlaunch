@@ -118,20 +118,20 @@ export function SiteAssistant({ locale }: { locale: AppLocale }) {
   }
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+    <div className="pointer-events-none fixed bottom-4 right-4 z-[10001] flex flex-col items-end gap-2">
       {open ? (
         <section
           className="pointer-events-auto flex h-[28rem] w-[min(100vw-2rem,22rem)] flex-col overflow-hidden rounded-2xl border border-white/15 bg-clox-navy text-white shadow-2xl"
           aria-label={t.title}
         >
-          <header className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3">
+          <header className="flex items-start justify-between gap-3 border-b border-white/10 bg-white/5 px-4 py-3">
             <div>
-              <h2 className="text-sm font-bold">{t.title}</h2>
-              <p className="mt-1 text-[0.7rem] leading-relaxed text-white/60">{t.disclaimer}</p>
+              <h2 className="text-sm font-bold !text-white">{t.title}</h2>
+              <p className="mt-1 text-[0.7rem] leading-relaxed text-white/75">{t.disclaimer}</p>
             </div>
             <button
               type="button"
-              className="rounded-full px-2 py-1 text-xs text-white/70 hover:bg-white/10"
+              className="rounded-full px-2 py-1 text-xs !text-white/80 hover:bg-white/10 hover:!text-white"
               onClick={() => setOpen(false)}
               aria-label={t.close}
             >
@@ -199,7 +199,7 @@ export function SiteAssistant({ locale }: { locale: AppLocale }) {
 
       <button
         type="button"
-        className="pointer-events-auto rounded-full bg-clox-orange px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
+        className="pointer-events-auto rounded-full border border-white/25 bg-clox-orange px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
       >
