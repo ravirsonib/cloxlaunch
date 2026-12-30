@@ -118,6 +118,45 @@ Notes:
 
 .float-call-btn{background:#000!important}.float-call-btn:hover{background:#222!important}
 
+/* Scroll-to-top button: stack cleanly above Ask Clox floating assistant */
+.scroll-top{right:1rem;bottom:4.5rem}
+@media (max-width:575.98px){.scroll-top{right:1rem;bottom:4.25rem;width:2.75rem;height:2.75rem}.scroll-top:after{line-height:2.75rem;font-size:1.1rem}}
+
+/* Keep footer-bottom text and links clear of fixed floating buttons */
+.footer-bottom{padding-bottom:4.75rem!important}
+@media (min-width:768px){.footer-bottom .footer-nav{padding-right:4.25rem}}
+@media (max-width:767.98px){.footer-bottom{padding-top:1rem!important;padding-bottom:7.5rem!important}.footer-bottom .footer-nav ul{display:flex;flex-wrap:nowrap;align-items:center;white-space:nowrap}.footer-bottom .copy-right{line-height:1.5}}
+
+/* Mobile navbar MENU button: align text and hamburger icon inline */
+@media (max-width:1199.98px){.navbar button.navbar-toggler.offcanvas-nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .75rem;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:.5rem;font-size:.875rem;font-weight:700;letter-spacing:.04em;line-height:1}.navbar button.navbar-toggler.offcanvas-nav-btn svg{display:inline-block;flex-shrink:0}}
+
+/* Top bar (.header-top): keep Call Us, language switcher, and social icons on one clean row */
+.header-top .header-infos ul li{display:flex;align-items:center;gap:.45rem;white-space:nowrap}
+.header-top .header-infos ul li svg{display:inline-block;flex-shrink:0}
+.header-top .social-share a{background-color:rgba(2,14,40,.72)!important;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:#fff!important}
+.header-top .social-share a:hover{background-color:var(--primary)!important;border-color:var(--primary);color:#fff!important}
+@media (max-width:767.98px){.header-top{padding:.5rem 0!important}.header-top .d-flex.justify-content-between{gap:.5rem;flex-wrap:nowrap}.header-top .header-infos ul li a{font-size:.8125rem}.header-top .header-cta{gap:.5rem!important;flex-shrink:0}.header-top .clox-lang-inline{display:flex;align-items:center;gap:.4rem;white-space:nowrap;font-size:.75rem}.header-top .social-share{margin-left:.25rem!important;display:flex;align-items:center;gap:.25rem;flex-wrap:nowrap;flex-shrink:0}.header-top .social-share a{width:1.75rem!important;height:1.75rem!important;line-height:1.75rem!important;font-size:.75rem!important;display:inline-flex;align-items:center;justify-content:center;margin:0!important}}
+
+/* FAQ accordion: reserve right space for the + / - icon so text never overlaps */
+.faq-accordion .accordion-item .accordion-button{padding-right:2rem!important}
+
+/* Contact form: fix nice-select dropdown & reserve right padding for input icons */
+.contact-form .form-group input.form-control{padding-right:2.75rem!important}
+.nice-select{position:relative;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:3.25rem;padding:.75rem 2.75rem .75rem 1.25rem;user-select:none}
+.nice-select .current{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nice-select:after{content:"";position:absolute;right:1.25rem;top:50%;width:8px;height:8px;border-bottom:2px solid #555;border-right:2px solid #555;transform:translateY(-65%) rotate(45deg);transition:transform .2s ease;pointer-events:none}
+.nice-select.open:after{transform:translateY(-35%) rotate(-135deg)}
+.nice-select .list{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:50;margin:0;padding:.35rem 0;list-style:none;background:#fff;border:1px solid #e5e7eb;border-radius:1rem;box-shadow:0 12px 30px rgba(0,0,0,.12);max-height:15rem;overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.nice-select.open .list{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.nice-select .option{cursor:pointer;padding:.55rem 1.25rem;font-size:.9375rem;line-height:1.4;transition:background-color .15s ease,color .15s ease}
+.nice-select .option.selected{font-weight:600}
+
+/* Footer subscribe form: keep Book a Load button & paper-plane icon inline and aligned with input */
+.footer-top .subs-widget form input{padding-right:10.5rem!important}
+.footer-top .subs-widget form button{display:inline-flex!important;align-items:center;justify-content:center;gap:.5rem;height:100%!important;padding:0 1.35rem!important;white-space:nowrap}
+.footer-top .subs-widget form button img{display:inline-block!important;margin-left:0!important;flex-shrink:0}
+@media (max-width:575.98px){.footer-top .subs-widget form input{padding-right:9rem!important}.footer-top .subs-widget form button{padding:0 1rem!important;font-size:.875rem}}
+
 /* Footer Talk To Us: align values in one column */
 .contact-widget .opening-inner>div{display:grid!important;grid-template-columns:90px 1fr;column-gap:16px;align-items:start;justify-content:start!important}.contact-widget .opening-inner>div span:last-child{text-align:left}
 
@@ -3508,16 +3547,24 @@ Notes:
 #Matching .services__head .btn--ghost {
       margin-bottom: 6px;
    }
-#Matching .btn--ghost span {
+#Matching .btn--ghost span,
+#Matching .btn--ghost:hover span {
       position: relative;
+      top: auto !important;
+      left: auto !important;
       width: auto;
       height: auto;
       border-radius: 0;
       background: transparent;
-      transform: none;
+      transform: none !important;
+      transition: none;
       z-index: 1;
    }
-#Matching .btn--ghost .btn__icon {
+#Matching .btn--ghost .btn__icon,
+#Matching .btn--ghost:hover .btn__icon {
+      position: relative;
+      top: auto !important;
+      left: auto !important;
       display: grid;
       place-items: center;
       width: 40px;
@@ -3526,11 +3573,16 @@ Notes:
       border-radius: 9px;
       background: var(--white);
       color: var(--ink);
+      transform: none !important;
       transition: background-color .35s var(--ease-out), color .35s var(--ease-out);
    }
 #Matching .btn--ghost:hover {
       background: var(--white);
       color: var(--ink);
+   }
+#Matching .btn--ghost:hover .btn__icon {
+      background: var(--ink);
+      color: var(--white);
    }
 #Matching .btn--ghost .btn__icon .icon {
       transition: transform .35s var(--ease-out);
@@ -3586,18 +3638,25 @@ Notes:
       align-items: center;
       justify-content: center;
       height: 150px;
-      margin-bottom: 24px;
-      background: transparent;
-      transition: transform .6s var(--ease-out);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+      overflow: hidden;
+      transition: transform .6s var(--ease-out), box-shadow .4s var(--ease-out);
    }
 #Matching .service__icon img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: center;
       transition: transform .6s var(--ease-out);
    }
 #Matching .service:hover .service__icon {
       transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .3);
    }
 #Matching .service:hover .service__icon img {
       transform: scale(1.06);
@@ -3615,13 +3674,15 @@ Notes:
    }
 #Matching .service__link {
       position: absolute;
-      top: 20px;
-      right: 0;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
       display: grid;
       place-items: center;
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(255, 255, 255, .18);
+      width: 36px;
+      height: 36px;
+      background: rgba(2, 14, 40, .82);
+      border: 1px solid rgba(255, 255, 255, .2);
       border-radius: 50%;
       color: var(--white);
       opacity: 0;
@@ -4538,16 +4599,24 @@ Notes:
          background: rgba(255, 255, 255, 0.09);
       }
 .mp-vehicle-thumb {
-         height: 120px;
+         height: 130px;
+         width: 100%;
          display: flex;
          align-items: center;
          justify-content: center;
+         padding: 12px 14px;
          margin-bottom: 16px;
+         background: #ffffff;
+         border-radius: 12px;
+         overflow: hidden;
       }
 .mp-vehicle-thumb img {
+         max-width: 100%;
          max-height: 100%;
          width: auto;
+         height: auto;
          object-fit: contain;
+         object-position: center;
          transition: transform 0.45s ease;
       }
 .mp-vehicle-card:hover .mp-vehicle-thumb img {
